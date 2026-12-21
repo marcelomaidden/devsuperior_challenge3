@@ -14,7 +14,7 @@ import java.time.LocalDate;
 public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private String name;
 
@@ -36,6 +36,8 @@ public class Client {
         this.birthDate = birthDate;
         this.children = children;
     }
+
+    public Long getId() { return id; }
 
     public String getName() {
         return name;

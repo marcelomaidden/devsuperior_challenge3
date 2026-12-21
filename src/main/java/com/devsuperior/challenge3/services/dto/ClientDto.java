@@ -1,12 +1,16 @@
 package com.devsuperior.challenge3.services.dto;
 
 import com.devsuperior.challenge3.entities.Client;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.time.LocalDate;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder(alphabetic = true)
 public class ClientDto {
-    private String id;
+    private Long id;
 
     private String name;
 
@@ -22,8 +26,9 @@ public class ClientDto {
 
     public static ClientDto from(Client client) {
         return ClientDto.builder()
-                .income(client.getIncome())
+                .id(client.getId())
                 .name(client.getName())
+                .income(client.getIncome())
                 .cpf(client.getCpf())
                 .birthDate(client.getBirthDate())
                 .children(client.getChildren())
@@ -32,6 +37,12 @@ public class ClientDto {
 
     public static ClientDto builder() {
         return new ClientDto();
+    }
+
+    public ClientDto id(Long id) {
+        this.id = id;
+
+        return this;
     }
 
     public ClientDto name(String name) {
@@ -69,39 +80,24 @@ public class ClientDto {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public Long getId() {
+        return id;
     }
 
     public String getCpf() {
         return cpf;
     }
 
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
     public LocalDate getBirthDate() {
         return birthDate;
-    }
-
-    public void setBirthDate(LocalDate birthDate) {
-        this.birthDate = birthDate;
     }
 
     public Long getChildren() {
         return children;
     }
 
-    public void setChildren(Long children) {
-        this.children = children;
-    }
-
     public Double getIncome() {
         return income;
     }
 
-    public void setIncome(Double income) {
-        this.income = income;
-    }
 }
