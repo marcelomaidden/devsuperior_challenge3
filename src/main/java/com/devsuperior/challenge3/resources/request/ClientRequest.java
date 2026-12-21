@@ -1,10 +1,12 @@
 package com.devsuperior.challenge3.resources.request;
 
 import com.devsuperior.challenge3.services.exceptions.ClientValidationException;
+import com.devsuperior.challenge3.services.utils.ValidationUtils;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.PositiveOrZero;
+import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
 import java.util.Objects;

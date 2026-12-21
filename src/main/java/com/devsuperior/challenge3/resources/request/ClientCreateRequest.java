@@ -1,27 +1,29 @@
 package com.devsuperior.challenge3.resources.request;
 
 import com.devsuperior.challenge3.services.exceptions.ClientValidationException;
+import com.devsuperior.challenge3.services.utils.ValidationUtils;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.PositiveOrZero;
+import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 public record ClientCreateRequest(
         @NotBlank String name,
-        @NotBlank String cpf,
+        @CPF @NotBlank String cpf,
         @PastOrPresent @JsonProperty("birth_date") LocalDate birthDate,
         @PositiveOrZero Long children,
         @PositiveOrZero Double income) {
 
         public ClientCreateRequest {
-                try {
-                        Objects.requireNonNull(cpf, "cpf is required");
-                } catch (Exception e) {
+
+                if(!ValidationUtils.isValidCPF(cpf)) {
                         throw new ClientValidationException();
                 }
+
+                cpf = ValidationUtils.formatCPF(cpf);
         }
 
         public ClientRequest toClientRequest() {

@@ -5,7 +5,8 @@ import org.springframework.http.HttpStatus;
 public enum ClientExceptionEnum {
     CLIENT_NOT_FOUND("CL1","Client not found", HttpStatus.NOT_FOUND),
     CLIENT_VALIDATION_ERROR("CL2", "Validation error", HttpStatus.UNPROCESSABLE_CONTENT),
-    CLIENT_ALREADY_EXISTS("CL3", "Client already exists", HttpStatus.CONFLICT);
+    CLIENT_ALREADY_EXISTS("CL3", "Client already exists", HttpStatus.CONFLICT),
+    CLIENT_INVALID_REQUEST("CL4", "Field format error", HttpStatus.BAD_REQUEST);
 
     private final String code;
 
