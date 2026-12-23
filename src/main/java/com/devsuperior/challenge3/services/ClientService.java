@@ -38,15 +38,15 @@ public class ClientService {
     public ClientDto create(ClientCreateRequest request) {
         Client client = new Client();
 
-        client.setCpf(request.cpf()); // cpf is set only on creation
+        client.setCpf(request.getCpf()); // cpf is set only on creation
 
-        return saveAndReturnDto(client, request.toClientRequest());
+        return saveAndReturnDto(client, request);
     }
 
     public ClientDto update(ClientUpdateRequest request, Long id) {
         Client client = clientRepository.findById(id).orElseThrow(ClientNotFoundException::new);
 
-        return  saveAndReturnDto(client, request.toClientRequest());
+        return  saveAndReturnDto(client, request);
     }
 
     public void delete(Long id) {
@@ -56,10 +56,10 @@ public class ClientService {
     }
 
     private ClientDto saveAndReturnDto(Client client, ClientRequest request) {
-        client.setName(request.name());
-        client.setBirthDate(request.birthDate());
-        client.setChildren(request.children());
-        client.setIncome(request.income());
+        client.setName(request.getName());
+        client.setBirthDate(request.getBirthDate());
+        client.setChildren(request.getChildren());
+        client.setIncome(request.getIncome());
         client = clientRepository.save(client);
 
         return ClientDto.from(client);
