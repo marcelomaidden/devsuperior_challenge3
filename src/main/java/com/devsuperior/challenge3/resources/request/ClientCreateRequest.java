@@ -1,8 +1,6 @@
 package com.devsuperior.challenge3.resources.request;
 
-import com.devsuperior.challenge3.services.exceptions.ClientValidationException;
 import com.devsuperior.challenge3.services.utils.ValidationUtils;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -11,18 +9,13 @@ import org.hibernate.validator.constraints.br.CPF;
 import java.time.LocalDate;
 
 public record ClientCreateRequest(
-        @NotBlank String name,
-        @CPF @NotBlank String cpf,
-        @PastOrPresent @JsonProperty("birth_date") LocalDate birthDate,
-        @PositiveOrZero Long children,
-        @PositiveOrZero Double income) {
+        @NotBlank(message = "name is required") String name,
+        @CPF(message = "CPF format is invalid") @NotBlank(message = "CPF is required") String cpf,
+        @PastOrPresent(message = "birth date is invalid") LocalDate birthDate,
+        @PositiveOrZero(message = "Children number must be positive") Long children,
+        @PositiveOrZero(message = "Income must be positive") Double income) {
 
         public ClientCreateRequest {
-
-                if(!ValidationUtils.isValidCPF(cpf)) {
-                        throw new ClientValidationException();
-                }
-
                 cpf = ValidationUtils.formatCPF(cpf);
         }
 
